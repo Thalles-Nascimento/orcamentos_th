@@ -1,0 +1,54 @@
+[project]
+name = "orcamentos-th"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Thalles-Ribeiro-Nascimento",email = "thalles.nascimentorj@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "streamlit (>=1.69.0,<2.0.0)",
+    "pandas (>=3.1.2,<4.0.0)",
+    "bcrypt (>=5.1.0,<6.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.8,<0.18.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)"
+]
+
+[tool.ruff]
+line-length = 79
+
+
+[tool.ruff.lint]
+preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
+
+[tool.pytest]
+pythonpath = ['.']
+addopts = ['-p', 'no:warnings', '--cov=orcamentos_th', '--cov-context=test']
+
+[tool.poe] 
+poetry_command = ""
+
+[tool.poe.tasks]
+lint = { cmd = "ruff check" }
+format.sequence = [
+  { cmd = "ruff check --fix" },
+  { cmd = "ruff format" },
+]
+serve = "poetry run streamlit run orcamentos_th/main.py"
+test.sequence = [
+  "lint",
+  { cmd = "pytest -s -x -vv $POE_EXTRA_ARGS" },
+  { cmd = "coverage html --show-contexts" },
+]
