@@ -98,7 +98,7 @@ Variáveis utilizadas pelo projeto:
 Após instalar as dependências, basta rodar o comando abaixo:
 
 ```bash
-poetry serve
+poetry run streamlit run orcamentos_th/main.py
 ```
 
 O painel ficará disponível no endereço informado pelo Streamlit, normalmente em `http://localhost:8501`.
