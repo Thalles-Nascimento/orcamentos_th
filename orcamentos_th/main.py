@@ -15,9 +15,9 @@ with st.form(key="form-login", clear_on_submit=True):
     st.caption("Bem-vindo ao sistema de orçamentos.", text_alignment="center")
 
     # -- Inputs --
-    username = st.text_input(label="Usuário")
+    username = st.text_input(label="Usuário", key="username")
 
-    password = st.text_input(label="Senha", type="password")
+    password = st.text_input(label="Senha", type="password", key="password")
 
     # --- Button ---
     submit = st.form_submit_button(
@@ -40,6 +40,6 @@ if submit:
     if not username or not password:
         st.error(body="Usuário e senha não podem ficar em brancos.")
     else:
-        st.toast(body="Login realizado com sucesso!", icon="✅")
+        st.success(body="Login realizado com sucesso!", icon="✅")
 
         print(bc.hash_bcrypt(password=password))
