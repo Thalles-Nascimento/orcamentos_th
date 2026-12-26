@@ -36,6 +36,9 @@ def test_gerar_hash_senha_vazia_levanta_erro():
 
 
 def test_nao_gerar_hash_acima_de_72_bytes():
+    # Outras formas de testar são:
+    # 1. crypto.hash_bcrypt("é" * 37)
+    # 2. crypto.hash_bcrypt("a" * 73)
     with pytest.raises(
         ValueError, match="Senha está fora do padrão ou vazia."
     ):
