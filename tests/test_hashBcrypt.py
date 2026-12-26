@@ -29,5 +29,16 @@ def test_verificar_hash_corretamente():
 
 
 def test_gerar_hash_senha_vazia_levanta_erro():
-    with pytest.raises(ValueError, match="A senha não pode ser vazia"):
+    with pytest.raises(
+        ValueError, match="Senha está fora do padrão ou vazia."
+    ):
         crypto.hash_bcrypt("")
+
+
+def test_nao_gerar_hash_acima_de_72_bytes():
+    with pytest.raises(
+        ValueError, match="Senha está fora do padrão ou vazia."
+    ):
+        crypto.hash_bcrypt(
+            "4k2vbZoD8w8bxASx8mGHVAAcoF3IV3sAsvrpS0ucrmehuM4QdlnD5o77HsHFqbd9N81WsBrse"
+        )
