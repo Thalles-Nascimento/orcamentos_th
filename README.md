@@ -18,6 +18,7 @@ orcamentos_th/
 │       ├── main.py     # Aplicação principal
 └── tests/
     └── __init__.py         # Diretório reservado para testes
+│       ├── test_hashBcrypt.py     # Teste unitário da criptografia
 ```
 
 ## Dependências e Tecnologias
@@ -60,6 +61,7 @@ As dependências declaradas no projeto podem ser consultadas em `pyproject.toml`
 
 - Python 3.13
 - Poetry instalado
+- Pipx instalado
 
 ### 2. Instalar as dependências
 
@@ -67,6 +69,10 @@ Na raiz do projeto, execute:
 
 ```bash
 poetry install
+```
+
+```bash
+pipx inject poetry poethepoet[poetry_plugin]
 ```
 
 <!-- ### 3. Configurar as variáveis de ambiente
@@ -100,5 +106,47 @@ Após instalar as dependências, basta rodar o comando abaixo:
 ```bash
 poetry run streamlit run orcamentos_th/main.py
 ```
+
+Ou com o Poe the poet instalado
+```bash
+poetry serve
+```
+
+## Testes
+
+### Testes unitários
+
+Os testes unitários estão implementados em
+[`tests/test_hashBcrypt.py`](./tests/test_hashBcrypt.py) e validam as
+operações de criptografia:
+
+| Teste | Validação |
+|---|---|
+| `test_gerar_hash_formato_e_diferenca_da_senha` | Verifica o formato do hash Bcrypt e confirma que ele difere da senha original |
+| `test_gerar_hash_diferentes` | Confirma que duas chamadas geram hashes diferentes |
+| `test_verificar_hash_corretamente` | Valida a senha correta e rejeita uma senha incorreta |
+| `test_gerar_hash_senha_vazia_levanta_erro` | Confirma que uma senha vazia gera `ValueError` |
+
+Para executar os testes e gerar o relatório HTML (Necessário ter instalado o Poe The Poet):
+
+```bash
+poetry test
+```
+
+O relatório de cobertura está disponível em
+[`htmlcov/index.html`](./htmlcov/index.html).
+
+### Resultado da cobertura
+
+| Arquivo | Statements | Cobertos | Cobertura |
+|---|---:|---:|---:|
+| `orcamentos_th/__init__.py` | 0 | 0 | 100% |
+| `orcamentos_th/criptografia.py` | 9 | 9 | 100% |
+| `orcamentos_th/main.py` | 17 | 0 | 0% |
+| **Total** | **26** | **9** | **35%** |
+
+A implementação de criptografia está completamente coberta pelos testes. A
+cobertura geral é reduzida porque a interface Streamlit em `main.py` não possui
+testes unitários.
 
 O painel ficará disponível no endereço informado pelo Streamlit, normalmente em `http://localhost:8501`.
