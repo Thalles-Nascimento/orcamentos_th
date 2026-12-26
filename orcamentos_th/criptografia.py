@@ -1,10 +1,12 @@
 import bcrypt as bc
 
+limite = 72
+
 
 # --- Hash password with bcrypt ---
 def hash_bcrypt(password):
-    if not password:
-        raise ValueError("A senha não pode ser vazia.")
+    if not password or len(password) > limite:
+        raise ValueError("Senha está fora do padrão ou vazia.")
 
     # The salt password
     salt = bc.gensalt()
