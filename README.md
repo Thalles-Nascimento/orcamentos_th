@@ -125,7 +125,8 @@ operações de criptografia:
 | `test_gerar_hash_formato_e_diferenca_da_senha` | Verifica o formato do hash Bcrypt e confirma que ele difere da senha original |
 | `test_gerar_hash_diferentes` | Confirma que duas chamadas geram hashes diferentes |
 | `test_verificar_hash_corretamente` | Valida a senha correta e rejeita uma senha incorreta |
-| `test_gerar_hash_senha_vazia_levanta_erro` | Confirma que uma senha vazia gera `ValueError` |
+| `test_gerar_hash_senha_vazia_levanta_erro` | Confirma que uma senha vazia gera `ValueError` com a mensagem de senha inválida |
+| `test_nao_gerar_hash_acima_de_72_bytes` | Confirma que senhas com mais de 72 bytes são rejeitadas pelo limite do Bcrypt |
 
 Para executar os testes e gerar o relatório HTML (Necessário ter instalado o Poe The Poet):
 
@@ -141,9 +142,9 @@ O relatório de cobertura está disponível em
 | Arquivo | Statements | Cobertos | Cobertura |
 |---|---:|---:|---:|
 | `orcamentos_th/__init__.py` | 0 | 0 | 100% |
-| `orcamentos_th/criptografia.py` | 9 | 9 | 100% |
+| `orcamentos_th/criptografia.py` | 10 | 10 | 100% |
 | `orcamentos_th/main.py` | 17 | 0 | 0% |
-| **Total** | **26** | **9** | **35%** |
+| **Total** | **27** | **10** | **37%** |
 
 A implementação de criptografia está completamente coberta pelos testes. A
 cobertura geral é reduzida porque a interface Streamlit em `main.py` não possui
