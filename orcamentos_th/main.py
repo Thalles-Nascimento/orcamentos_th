@@ -1,17 +1,5 @@
-import bcrypt as bc
+import criptografia as bc
 import streamlit as st
-
-
-# --- Hash password with bcrypt ---
-def hash_bcrypt(password):
-    # The salt password
-    salt = bc.gensalt()
-
-    # Hash the password with the generated salt
-    hashed_password = bc.hashpw(password=password.encode('utf-8'), salt=salt)
-
-    return hashed_password.decode('utf-8')
-
 
 # --- Configs ---
 st.set_page_config(
@@ -22,45 +10,37 @@ st.set_page_config(
 
 
 with st.form(key="form-login", clear_on_submit=False):
-
     # --- Description ---
-    st.title("SIGN-IN")
-    st.caption("Please enter with your username and password.")
+    st.title("Login")
+    st.caption("Acesse com seu login.")
     st.divider()
 
     # -- Inputs --
-    username = st.text_input(
-        label="Username"
-        )
+    username = st.text_input(label="Usuário")
 
-    password = st.text_input(
-        label="Password",
-        type='password'
-        )
+    password = st.text_input(label="Senha", type="password")
 
     # --- Button ---
     submit = st.form_submit_button(
-        label="Login",
-        type="primary",
-        width="stretch",
-        key="auth-mail"
+        label="Login", type="primary", width="stretch", key="auth-mail"
     )
 
     google_auth = st.form_submit_button(
-            label="Continue with Google",
-            type="secondary",
-            width="stretch",
-            icon=":material/mail:",
-            key="google-auth"
-            )
+        label="Entre com sua conta Google",
+        type="secondary",
+        width="stretch",
+        icon=":material/mail:",
+        key="google-auth",
+        help="Faça login com uma conta Google",
+    )
 
-    remember = st.checkbox(label="Remember me", key="checkbox-remember")
+    remember = st.checkbox(label="Lembre-me", key="checkbox-remember")
 
 
 if submit:
     if not username or not password:
-        st.toast(body="Username or password is empty.", icon="🚨")
+        st.toast(body="Usuário e senha não podem ficar em brancos .")
     else:
-        st.toast(body="Login success!", icon="✅")
+        st.toast(body="Login realizado com sucesso!", icon="✅")
 
-        print(hash_bcrypt(password=password))
+        print(bc.hash_bcrypt(password=password))
