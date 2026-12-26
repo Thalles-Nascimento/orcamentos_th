@@ -5,7 +5,8 @@ limite = 72
 
 # --- Hash password with bcrypt ---
 def hash_bcrypt(password):
-    if not password or len(password) > limite:
+
+    if not password or len(password.encode("utf-8")) > limite:
         raise ValueError("Senha está fora do padrão ou vazia.")
 
     # The salt password
