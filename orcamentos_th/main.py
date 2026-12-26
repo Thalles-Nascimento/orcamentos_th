@@ -9,11 +9,10 @@ st.set_page_config(
 )
 
 
-with st.form(key="form-login", clear_on_submit=False):
+with st.form(key="form-login", clear_on_submit=True):
     # --- Description ---
-    st.title("Login")
-    st.caption("Acesse com seu login.")
-    st.divider()
+    st.title("Login", text_alignment="center")
+    st.caption("Bem-vindo ao sistema de orçamentos.", text_alignment="center")
 
     # -- Inputs --
     username = st.text_input(label="Usuário")
@@ -39,7 +38,7 @@ with st.form(key="form-login", clear_on_submit=False):
 
 if submit:
     if not username or not password:
-        st.toast(body="Usuário e senha não podem ficar em brancos .")
+        st.error(body="Usuário e senha não podem ficar em brancos.")
     else:
         st.toast(body="Login realizado com sucesso!", icon="✅")
 
