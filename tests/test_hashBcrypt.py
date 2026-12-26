@@ -1,0 +1,33 @@
+import pytest
+
+import orcamentos_th.criptografia as crypto
+
+
+def test_gerar_hash_formato_e_diferenca_da_senha():
+    senha = "MinhaSenhaForte123!"
+    hashed = crypto.hash_bcrypt(senha)
+
+    assert isinstance(hashed, str)
+    assert hashed != senha
+    assert hashed.startswith(("$2b$", "$2a$"))
+
+
+def test_gerar_hash_diferentes():
+    senha = "MinhaSenhaForte123!"
+    hashed1 = crypto.hash_bcrypt(senha)
+    hashed2 = crypto.hash_bcrypt(senha)
+
+    assert hashed1 != hashed2
+
+
+def test_verificar_hash_corretamente():
+    senha = "MinhaSenhaForte123!"
+    hashed = crypto.hash_bcrypt(senha)
+
+    assert crypto.verificarHash(senha, hashed) is True
+    assert crypto.verificarHash("SenhaErrada", hashed) is False
+
+
+def test_gerar_hash_senha_vazia_levanta_erro():
+    with pytest.raises(ValueError, match="A senha não pode ser vazia"):
+        crypto.hash_bcrypt("")
