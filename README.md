@@ -13,7 +13,7 @@ orcamentos_th/
 ├── poetry.lock             # Versões exatas das dependências
 ├── README.md               # Documentação do projeto
 ├── .env                    # Variáveis de ambiente
-├── orcamentos_th/
+├── src/
 │   └── __init__.py     # Inicialização do pacote
 │       ├── main.py     # Aplicação principal
 └── tests/
@@ -109,7 +109,7 @@ poetry run streamlit run orcamentos_th/main.py
 
 Ou com o Poe the poet instalado
 ```bash
-poetry serve
+poetry app
 ```
 
 ## Testes
@@ -127,6 +127,7 @@ operações de criptografia:
 | `test_verificar_hash_corretamente` | Valida a senha correta e rejeita uma senha incorreta |
 | `test_gerar_hash_senha_vazia_levanta_erro` | Confirma que uma senha vazia gera `ValueError` com a mensagem de senha inválida |
 | `test_nao_gerar_hash_acima_de_72_bytes` | Confirma que senhas com mais de 72 bytes são rejeitadas pelo limite do Bcrypt |
+| `test_verificar_hash_senha_vazia_levanta_erro` | Confirma que o limite é avaliado na função de verificação do Bcrypt |
 
 Para executar os testes e gerar o relatório HTML (Necessário ter instalado o Poe The Poet):
 
@@ -141,10 +142,10 @@ O relatório de cobertura está disponível em
 
 | Arquivo | Statements | Cobertos | Cobertura |
 |---|---:|---:|---:|
-| `orcamentos_th/__init__.py` | 0 | 0 | 100% |
-| `orcamentos_th/criptografia.py` | 10 | 10 | 100% |
-| `orcamentos_th/main.py` | 17 | 0 | 0% |
-| **Total** | **27** | **10** | **37%** |
+| `src/__init__.py` | 0 | 0 | 100% |
+| `src/criptografia.py` | 12 | 12 | 100% |
+| `src/main.py` | 16 | 0 | 0% |
+| **Total** | **28** | **12** | **43%** |
 
 A implementação de criptografia está completamente coberta pelos testes. A
 cobertura geral é reduzida porque a interface Streamlit em `main.py` não possui
