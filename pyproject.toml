@@ -10,7 +10,11 @@ requires-python = ">=3.13"
 dependencies = [
     "streamlit (>=1.69.0,<2.0.0)",
     "pandas (>=3.1.2,<4.0.0)",
-    "bcrypt (>=5.1.0,<6.0.0)"
+    "bcrypt (>=5.1.0,<6.0.0)",
+    "sqlalchemy (>=2.1.10,<3.0.0)",
+    "pymysql (>=1.2.4,<2.0.0)",
+    "python-dotenv (>=1.2.5,<2.0.0)",
+    "alembic (>=1.20.1,<2.0.0)"
 ]
 
 
@@ -35,7 +39,7 @@ select = ['I', 'F', 'E', 'W', 'PL', 'PT']
 
 [tool.pytest]
 pythonpath = ['.']
-addopts = ['-p', 'no:warnings', '--cov=orcamentos_th', '--cov-context=test']
+addopts = ['-p', 'no:warnings', '--cov=src', '--cov-context=test']
 
 [tool.poe] 
 poetry_command = ""
