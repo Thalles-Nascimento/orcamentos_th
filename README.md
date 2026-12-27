@@ -12,13 +12,21 @@ orcamentos_th/
 ├── pyproject.toml          # Configuração do projeto Poetry e dependências
 ├── poetry.lock             # Versões exatas das dependências
 ├── README.md               # Documentação do projeto
-├── .env                    # Variáveis de ambiente
+├── .env.example            # Variáveis de ambiente
+├── alembic.ini             # Arquivo de configuração do Alembic
 ├── src/
 │   └── __init__.py     # Inicialização do pacote
 │       ├── main.py     # Aplicação principal
+│       ├── criptografia.py     # Funções de criptografia
+│       └── database/
+│           └── __init__.py
+│           ├── db_connection.py     # Configuração da conexão com o banco de dados
+│           ├── db_models.py         # Modelos de dados
 └── tests/
     └── __init__.py         # Diretório reservado para testes
+│       ├── conftest.py     # Configuração padrão de testes
 │       ├── test_hashBcrypt.py     # Teste unitário da criptografia
+│       ├── test_db.py     # Teste do banco de dados
 ```
 
 ## Dependências e Tecnologias
@@ -43,11 +51,15 @@ orcamentos_th/
 - Pandas
 
 
-<!-- ### Banco de dados
+### Banco de dados
 
 - MySQL
 - SQLAlchemy
-- PyMySQL -->
+- PyMySQL
+- Alembic
+
+O projeto utiliza SQLAlchemy para persistência e PyMySQL para conexão com MySQL.
+A URL de conexão é lida da variável `DATABASE_URL` no arquivo `.env` (Criar o arquivo .env seguindo o [`.env.example`](.env.example)).
 
 ### Visualização
 
@@ -75,36 +87,22 @@ poetry install
 pipx inject poetry poethepoet[poetry_plugin]
 ```
 
-<!-- ### 3. Configurar as variáveis de ambiente
+### 3. Configurar as variáveis de ambiente
 
 Crie um arquivo `.env` na raiz do projeto. O arquivo não deve ser enviado ao repositório.
 
 Exemplo:
 
 ```dotenv
-DB_HOST=<host>
-DB_PORT=<port>
-DB_NAME=<database>
-DB_USER=<usuario>
-DB_PASSWORD=<senha>
-DB_TABLE=<tabela>
+DATABASE_URL=mysql+pymysql://<usuario>:<senha>@<host>:<porta>/<banco>
 ```
 
-Variáveis utilizadas pelo projeto:
-
-- `DB_HOST`: endereço do servidor MySQL.
-- `DB_PORT`: porta do MySQL.
-- `DB_NAME`: nome do banco de dados.
-- `DB_USER`: usuário do banco.
-- `DB_PASSWORD`: senha do banco.
-- `DB_TABLE`: nome da tabela usado pelo processo de carga e pelo código atual da conexão. -->
-
-### 3. Executar o painel Streamlit
+### 4. Executar o painel Streamlit
 
 Após instalar as dependências, basta rodar o comando abaixo:
 
 ```bash
-poetry run streamlit run orcamentos_th/main.py
+poetry run streamlit run src/main.py
 ```
 
 Ou com o Poe the poet instalado
@@ -131,24 +129,40 @@ operações de criptografia:
 
 Para executar os testes e gerar o relatório HTML (Necessário ter instalado o Poe The Poet):
 
+### Testes de banco de dados
+
+Os testes de banco de dados estão implementados em
+[`tests/test_db.py`](./tests/test_db.py) e validam a persistência de usuários
+usando um banco SQLite em memória:
+
+| Teste | Validação |
+|---|---|
+| `test_criar_usuario` | Cria um usuário, consulta-o pelo nome e confirma que ele foi persistido corretamente |
+
+A sessão de teste é criada pela fixture `session`, em
+[`tests/conftest.py`](./tests/conftest.py). Assim, o teste não depende de uma
+conexão com o banco MySQL.
+
 ```bash
 poetry test
 ```
 
-O relatório de cobertura está disponível em
-[`htmlcov/index.html`](./htmlcov/index.html).
-
 ### Resultado da cobertura
 
-| Arquivo | Statements | Cobertos | Cobertura |
+Relatório gerado em 27/12/2026 às 08:49. O relatório HTML está disponível em
+[`htmlcov/index.html`](./htmlcov/index.html).
+
+| Arquivo | Instruções | Cobertas | Cobertura |
 |---|---:|---:|---:|
 | `src/__init__.py` | 0 | 0 | 100% |
 | `src/criptografia.py` | 12 | 12 | 100% |
-| `src/main.py` | 16 | 0 | 0% |
-| **Total** | **28** | **12** | **43%** |
+| `src/database/__init__.py` | 0 | 0 | 100% |
+| `src/database/db_connection.py` | 8 | 0 | 0% |
+| `src/database/db_models.py` | 12 | 12 | 100% |
+| `src/main.py` | 19 | 0 | 0% |
+| **Total** | **51** | **24** | **47%** |
 
-A implementação de criptografia está completamente coberta pelos testes. A
-cobertura geral é reduzida porque a interface Streamlit em `main.py` não possui
-testes unitários.
+As funções de criptografia e o modelo de usuário estão cobertos. A conexão com
+o banco de dados e a interface Streamlit ainda não possuem cobertura.
 
 O painel ficará disponível no endereço informado pelo Streamlit, normalmente em `http://localhost:8501`.
