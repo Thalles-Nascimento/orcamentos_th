@@ -1,6 +1,6 @@
 import pytest
 
-import orcamentos_th.criptografia as crypto
+import src.criptografia as crypto
 
 
 def test_gerar_hash_formato_e_diferenca_da_senha():
@@ -45,3 +45,10 @@ def test_nao_gerar_hash_acima_de_72_bytes():
         crypto.hash_bcrypt(
             "4k2vbZoD8w8bxASx8mGHVAAcoF3IV3sAsvrpS0ucrmehuM4QdlnD5o77HsHFqbd9N81WsBrse"
         )
+
+
+def test_verificar_hash_senha_vazia_levanta_erro():
+    with pytest.raises(
+        ValueError, match="Senha está fora do padrão ou vazia."
+    ):
+        crypto.verificarHash("", "hash_invalido")
