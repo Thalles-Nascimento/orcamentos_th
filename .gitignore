@@ -42,3 +42,4 @@ Desktop.ini
 .env.*
 !.env.example
 *.log
+alembic.ini
